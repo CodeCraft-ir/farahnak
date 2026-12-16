@@ -12,6 +12,8 @@ export const getRouter = () => {
     scrollRestoration: true,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,
+    // Cross-fades pages and morphs a work's cover from its card into its own page.
+    defaultViewTransition: true,
   });
 
   return router;
