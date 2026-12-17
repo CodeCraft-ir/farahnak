@@ -508,9 +508,7 @@ function toImage(slug: string, index: number, entry: ManifestEntry): WorkImage {
   const largest = widths[widths.length - 1] ?? entry.w;
   return {
     src: publicUrl(`/works/${slug}/${id}-${largest}.webp`),
-    srcSet: widths
-      .map((w) => `${publicUrl(`/works/${slug}/${id}-${w}.webp`)} ${w}w`)
-      .join(", "),
+    srcSet: widths.map((w) => `${publicUrl(`/works/${slug}/${id}-${w}.webp`)} ${w}w`).join(", "),
     width: entry.w,
     height: entry.h,
   };
