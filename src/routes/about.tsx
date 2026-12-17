@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { MaskText } from "@/components/site/MaskText";
 import { applyScrollMotion, useGsap } from "@/components/site/motion";
+import { publicUrl } from "@/lib/public-url";
 
 const TITLE = "درباره | مرتضا فرحناک";
 const DESCRIPTION =
@@ -129,7 +130,7 @@ function AboutPage() {
           <span className="absolute -top-6 -left-6 size-40 rounded-full bg-primary" data-reveal />
           <figure data-clip className="relative overflow-hidden bg-card">
             <img
-              src="/media/about-portrait.webp"
+              src={publicUrl("/media/about-portrait.webp")}
               width={619}
               height={619}
               alt="مرتضا فرحناک"
@@ -144,7 +145,7 @@ function AboutPage() {
 
       <figure data-clip className="mb-14 overflow-hidden bg-card md:mb-20">
         <img
-          src="/media/adesign-award.webp"
+          src={publicUrl("/media/adesign-award.webp")}
           width={1600}
           height={1063}
           alt="گواهی و مدارک A' Design Award مرتضا فرحناک"

@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 
 import { EASE_OUT, getGsap, prefersReducedMotion, useGsap, useSiteReady } from "./motion";
 import { Marquee } from "./Marquee";
+import { publicUrl } from "@/lib/public-url";
 
 const DISCIPLINES = [
   "Brand Identity",
@@ -119,8 +120,11 @@ export function Hero() {
           </div>
           <div className="hero-portrait-wrap relative">
             <img
-              src="/media/portrait-984.webp"
-              srcSet="/media/portrait-560.webp 560w, /media/portrait-984.webp 1024w"
+              src={publicUrl("/media/portrait-984.webp")}
+              srcSet={[
+                `${publicUrl("/media/portrait-560.webp")} 560w`,
+                `${publicUrl("/media/portrait-984.webp")} 1024w`,
+              ].join(", ")}
               sizes="(min-width: 1024px) 40vw, 90vw"
               width={1024}
               height={984}

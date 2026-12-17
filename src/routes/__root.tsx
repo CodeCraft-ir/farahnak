@@ -18,13 +18,14 @@ import { Header } from "@/components/site/Header";
 import { ReadyContext } from "@/components/site/motion";
 import { Preloader } from "@/components/site/Preloader";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { publicUrl } from "@/lib/public-url";
 
 const SITE_TITLE = "مرتضا فرحناک | دیزاینر و ایده‌پرداز";
 const SITE_DESCRIPTION =
   "پورتفولیوی مرتضا فرحناک، طراح گرافیک مستقل و ایده‌پرداز: هویت برند، هویت جشنواره، پوستر و تبلیغات، بسته‌بندی، UI/UX و پروژه‌های هوش مصنوعی.";
 
 // First-screen images the opening loader waits for.
-const PRELOAD_ASSETS = ["/media/portrait-984.webp"];
+const PRELOAD_ASSETS = [publicUrl("/media/portrait-984.webp")];
 
 function NotFoundComponent() {
   return (
@@ -75,7 +76,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             تلاش دوباره
           </button>
           <a
-            href="/"
+            href={publicUrl("/")}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             بازگشت به خانه
@@ -110,12 +111,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "preload",
-        href: "/fonts/vazirmatn-arabic-wght-normal.woff2",
+        href: publicUrl("/fonts/vazirmatn-arabic-wght-normal.woff2"),
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: publicUrl("/favicon.svg"), type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,

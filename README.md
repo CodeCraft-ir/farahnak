@@ -30,3 +30,11 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## GitHub Pages
+
+Pushes to `main` build and publish the static site to
+https://codecraft-ir.github.io/farahnak/. GitHub Pages serves this project as
+a static site; the generated `404.html` fallback keeps client-side routes
+working when opened directly. The default `npm run build` remains configured
+for Vercel.

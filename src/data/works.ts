@@ -1,4 +1,5 @@
 import manifest from "./works-manifest.json";
+import { publicUrl } from "@/lib/public-url";
 
 export type CategoryId = "brand" | "festival" | "advertising" | "packaging" | "uiux" | "ai";
 
@@ -506,8 +507,10 @@ function toImage(slug: string, index: number, entry: ManifestEntry): WorkImage {
   const widths = entry.widths;
   const largest = widths[widths.length - 1] ?? entry.w;
   return {
-    src: `/works/${slug}/${id}-${largest}.webp`,
-    srcSet: widths.map((w) => `/works/${slug}/${id}-${w}.webp ${w}w`).join(", "),
+    src: publicUrl(`/works/${slug}/${id}-${largest}.webp`),
+    srcSet: widths
+      .map((w) => `${publicUrl(`/works/${slug}/${id}-${w}.webp`)} ${w}w`)
+      .join(", "),
     width: entry.w,
     height: entry.h,
   };
