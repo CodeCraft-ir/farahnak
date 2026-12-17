@@ -4,15 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { MaskText } from "@/components/site/MaskText";
 import { applyScrollMotion, useGsap } from "@/components/site/motion";
-import {
-  coverOf,
-  faNumber,
-  getCategory,
-  getWork,
-  nextWork,
-  workImages,
-  works,
-} from "@/data/works";
+import { coverOf, faNumber, getCategory, getWork, nextWork, workImages, works } from "@/data/works";
 
 export const Route = createFileRoute("/works/$slug")({
   loader: ({ params }) => {

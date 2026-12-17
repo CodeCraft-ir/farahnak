@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Self-hosted on Vercel: images and fonts live in `public/` (not Lovable assets, no remote font CDNs) so the build has no Lovable-only dependency. Build for Vercel with `NITRO_PRESET=vercel`.
+- Works are data, not routes: add or edit a work in `src/data/works.ts` and put its images in `public/works/<slug>/` with an entry in `src/data/works-manifest.json`.
+- Motion goes through `src/components/site/motion.tsx` (`useGsap`, `applyScrollMotion`, data attributes) so GSAP runs client-only and is skipped under reduced motion. Animate Persian text by word or line, never by letter.
